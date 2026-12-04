@@ -1,0 +1,9 @@
+project_id               = "your-gcp-project-id"
+region                   = "us-east1"
+environment              = "prod"
+app_name                 = "legacy-orders"
+subnet_cidr              = "10.20.0.0/24"
+machine_type             = "e2-small"
+min_replicas             = 1
+max_replicas             = 3
+alert_notification_email = "ops-alerts@example.com"
