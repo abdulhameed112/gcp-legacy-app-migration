@@ -33,20 +33,20 @@ module "storage" {
 module "bigquery" {
   source = "./modules/bigquery"
 
-  project_id  = var.project_id
-  location    = "US"
-  dataset_id  = replace("${var.app_name}_analytics_${var.environment}", "-", "_")
-  labels      = local.common_labels
+  project_id = var.project_id
+  location   = "US"
+  dataset_id = replace("${var.app_name}_analytics_${var.environment}", "-", "_")
+  labels     = local.common_labels
 }
 
 module "iam" {
   source = "./modules/iam"
 
-  project_id           = var.project_id
-  name_prefix          = local.name_prefix
-  backups_bucket_name  = module.storage.backups_bucket_name
+  project_id            = var.project_id
+  name_prefix           = local.name_prefix
+  backups_bucket_name   = module.storage.backups_bucket_name
   artifacts_bucket_name = module.storage.artifacts_bucket_name
-  bigquery_dataset_id  = module.bigquery.dataset_id
+  bigquery_dataset_id   = module.bigquery.dataset_id
 }
 
 module "compute" {
