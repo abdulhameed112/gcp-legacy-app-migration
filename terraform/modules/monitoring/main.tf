@@ -15,9 +15,9 @@ resource "google_monitoring_uptime_check_config" "app_uptime" {
   period       = "60s"
 
   http_check {
-    path         = var.health_check_path
-    port         = 80
-    use_ssl      = false
+    path           = var.health_check_path
+    port           = 80
+    use_ssl        = false
     request_method = "GET"
   }
 
